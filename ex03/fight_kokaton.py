@@ -155,8 +155,8 @@ class Score:
         """
         self.fonto = pg.font.Font(None, 50)
         self.color = (0, 0, 255)
-        self.score = 0
-        self.img = self.fonto.render(f"Score: {self.score}", 0, self.color)
+        self.value = 0
+        self.img = self.fonto.render(f"Score: {self.value}", 0, self.color)
         self.rct = self.img.get_rect()
         self.rct.center = (100, HEIGHT - 50)
 
@@ -165,7 +165,7 @@ class Score:
         現在のスコアを描画する
         引数 screen：画面Surface
         """
-        self.img = self.fonto.render(f"Score: {self.score}", 0, self.color)
+        self.img = self.fonto.render(f"Score: {self.value}", 0, self.color)
         screen.blit(self.img, self.rct)
 
 
@@ -232,7 +232,7 @@ def main():
                         beams[j] = None
                         bombs[i] = None
                         bird.change_img(6, screen)
-                        score.score += 1
+                        score.value += 1
                         exps.append(Explosion(bomb))
 
         bombs = [bomb for bomb in bombs if bomb is not None]
